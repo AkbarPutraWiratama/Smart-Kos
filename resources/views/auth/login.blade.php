@@ -109,7 +109,8 @@
                 <div class="z-1 flex items-center justify-center">
                     <x-common.common-grid-shape/>
                     <div class="flex max-w-xs flex-col items-center text-center">
-                        <div class="mb-4 inline-flex items-center justify-center rounded-xl bg-brand-500/10 p-3 text-brand-400 border border-brand-500/20">
+                        <div class="mb-4 inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-500/10 px-4 py-2.5 text-brand-400 border border-brand-500/20">
+                            <img src="{{ asset('images/logo/smart-kos-logo.png') }}" alt="Smart Kos" class="h-8 w-8 object-contain" />
                             <span class="text-2xl font-bold tracking-tight text-white">Smart Kos</span>
                         </div>
                         <p class="text-center text-gray-400 dark:text-white/60 text-sm">

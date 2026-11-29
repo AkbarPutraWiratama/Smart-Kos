@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full bg-gray-50 dark:bg-gray-900 overflow-x-hidden">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="h-full bg-gray-50 dark:bg-gray-900">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Dashboard' }} | TailAdmin - Laravel Tailwind CSS Admin Dashboard Template</title>
+    <title>{{ isset($title) ? $title . ' | Smart Kos' : 'Smart Kos' }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/smart-kos-logo.png') }}">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -136,19 +137,21 @@
 
 </head>
 
-<body class="overflow-x-hidden">
+<body class="h-full overflow-hidden">
 
-    <div class="min-h-screen xl:flex overflow-x-hidden" x-data :class="{ 'sidebar-expanded': $store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen }">
+    <div class="h-full xl:flex" x-data :class="{ 'sidebar-expanded': $store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen }">
         @include('layouts.backdrop')
         @include('layouts.sidebar')
 
-        {{-- transition-all duration-300 ease-in-out --}}
-        <div class="flex-1 min-w-0 w-full ml-0 ltr:xl:ml-[90px] rtl:xl:ml-0 rtl:xl:mr-[90px] [.sidebar-expanded_&]:ltr:xl:ml-[290px] [.sidebar-expanded_&]:rtl:xl:ml-0 [.sidebar-expanded_&]:rtl:xl:mr-[290px] transition-all duration-300 ease-in-out overflow-x-hidden">
-            <!-- app header start -->
+        {{-- Konten utama: flex column, tinggi penuh, scroll di dalam --}}
+        <div class="flex flex-col flex-1 min-w-0 w-full ml-0 ltr:xl:ml-[90px] rtl:xl:ml-0 rtl:xl:mr-[90px] [.sidebar-expanded_&]:ltr:xl:ml-[290px] [.sidebar-expanded_&]:rtl:xl:ml-0 [.sidebar-expanded_&]:rtl:xl:mr-[290px] transition-all duration-300 ease-in-out h-full overflow-hidden">
+            <!-- app header start — duduk di atas, tidak perlu sticky karena konten yang scroll -->
             @include('layouts.app-header')
             <!-- app header end -->
-            <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6 w-full min-w-0 overflow-x-hidden">
-                @yield('content')
+            <div class="flex-1 overflow-y-auto overflow-x-hidden">
+                <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6 w-full min-w-0">
+                    @yield('content')
+                </div>
             </div>
         </div>
 

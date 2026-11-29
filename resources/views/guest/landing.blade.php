@@ -7,9 +7,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
             {{-- Logo --}}
             <div class="flex items-center gap-2 shrink-0">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 font-bold text-base sm:text-xl">
-                    SK
-                </div>
+                <img src="{{ asset('images/logo/smart-kos-logo.png') }}" alt="Smart Kos" class="h-8 w-8 sm:h-10 sm:w-10 object-contain" />
                 <span class="text-base sm:text-xl font-bold text-gray-900 dark:text-white">Smart Kos</span>
             </div>
 

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full overflow-x-hidden">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="overflow-x-clip">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Dashboard' }} | TailAdmin - Laravel Tailwind CSS Admin Dashboard Template</title>
+    <title>{{ isset($title) ? $title . ' | Smart Kos' : 'Smart Kos' }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/smart-kos-logo.png') }}">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -98,7 +99,7 @@
     </script>
 </head>
 
-<body class="overflow-x-hidden" x-init="$store.sidebar.isExpanded = false;
+<body class="overflow-x-clip" x-init="$store.sidebar.isExpanded = false;
 const checkMobile = () => {
     if (window.innerWidth < 1280) {
         $store.sidebar.setMobileOpen(false);
