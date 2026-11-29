@@ -2,26 +2,9 @@
 
 @section('content')
 <div class="space-y-6">
-    <x-common.page-breadcrumb pageTitle="Pelanggan & Staff" />
+    <x-common.page-breadcrumb pageTitle="Pengaturan Kos" />
 
-    <!-- Navigation Tabs between Penyewa & Staff -->
-    <div class="border-b border-gray-200 dark:border-gray-800">
-        <nav class="-mb-px flex gap-6" aria-label="Tabs">
-            <a
-                href="{{ route('admin.users.index') }}"
-                class="border-b-2 border-brand-500 py-3 text-sm font-semibold text-brand-500 dark:border-brand-400 dark:text-brand-400 transition"
-                aria-current="page"
-            >
-                Akun Penyewa
-            </a>
-            <a
-                href="{{ route('admin.staff.index') }}"
-                class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition"
-            >
-                Akun Staff Kos
-            </a>
-        </nav>
-    </div>
+    <x-smart-kos.settings-tabs active="users" />
 
     <!-- Metric Summary Cards -->
     <div class="grid grid-cols-3 gap-3 sm:gap-4">

@@ -168,6 +168,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/staff-members/{staff}/reset-password', [StaffController::class, 'resetPassword'])->name('staff.reset-password');
     Route::delete('/staff-members/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy');
 
+    // Bank Account Settings (Manual Transfer Destinations)
+    Route::get('/bank-accounts', [\App\Http\Controllers\Admin\BankAccountController::class, 'index'])->name('bank-accounts.index');
+    Route::post('/bank-accounts', [\App\Http\Controllers\Admin\BankAccountController::class, 'store'])->name('bank-accounts.store');
+    Route::put('/bank-accounts/{bankAccount}', [\App\Http\Controllers\Admin\BankAccountController::class, 'update'])->name('bank-accounts.update');
+    Route::patch('/bank-accounts/{bankAccount}/toggle', [\App\Http\Controllers\Admin\BankAccountController::class, 'toggle'])->name('bank-accounts.toggle');
+    Route::delete('/bank-accounts/{bankAccount}', [\App\Http\Controllers\Admin\BankAccountController::class, 'destroy'])->name('bank-accounts.destroy');
+
     // Tenant Room Assignment (Phase 15)
     Route::get('/tenants', [TenantAssignmentController::class, 'index'])->name('tenants.index');
     Route::post('/assignments', [TenantAssignmentController::class, 'store'])->name('assignments.store');

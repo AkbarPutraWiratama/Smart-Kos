@@ -87,15 +87,13 @@
 			</div>
 
 			<!-- Bottom Action Buttons: Hapus Lokasi (level yang sama dengan Batal & Simpan Perubahan) -->
-			<div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-5 dark:border-gray-800">
-				<div>
-					<button type="button" @click="isDeleteLocationOpen = true" class="rounded-lg bg-error-500 px-4 py-2.5 text-sm font-medium text-white shadow-theme-xs hover:bg-error-600 transition">
-						Hapus lokasi
-					</button>
-				</div>
-				<div class="flex flex-wrap items-center gap-3">
-					<a href="{{ route('admin.locations.show', $location) }}" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 transition">Batal</a>
-					<button type="submit" class="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600 shadow-theme-xs transition">Simpan perubahan</button>
+			<div class="flex items-center justify-between gap-2 border-t border-gray-100 pt-5 dark:border-gray-800">
+				<button type="button" @click="isDeleteLocationOpen = true" class="whitespace-nowrap rounded-lg bg-error-500 px-2.5 py-2 text-xs font-medium text-white shadow-theme-xs transition hover:bg-error-600 sm:px-4 sm:py-2.5 sm:text-sm">
+					Hapus lokasi
+				</button>
+				<div class="ms-auto flex items-center gap-2 sm:gap-3">
+					<a href="{{ route('admin.locations.show', $location) }}" class="whitespace-nowrap rounded-lg border border-gray-300 px-2.5 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:px-4 sm:py-2.5 sm:text-sm dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">Batal</a>
+					<button type="submit" class="whitespace-nowrap rounded-lg bg-brand-500 px-2.5 py-2 text-xs font-medium text-white shadow-theme-xs transition hover:bg-brand-600 sm:px-4 sm:py-2.5 sm:text-sm">Simpan perubahan</button>
 				</div>
 			</div>
 		</form>

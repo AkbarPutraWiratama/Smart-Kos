@@ -192,13 +192,13 @@
 
 											<input type="hidden" id="room_password_hidden_{{ $room->id }}" name="password" value="" />
 
-											<div class="flex justify-between gap-3 pt-2">
+											<div class="flex items-center justify-between gap-2 border-t border-gray-100 pt-3 dark:border-gray-800">
 												@if (! $room->activeAssignment)
-													<button type="button" @click="isDeleteRoomOpen = true" class="rounded-lg bg-error-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-error-600 transition">Hapus kamar</button>
+													<button type="button" @click="isDeleteRoomOpen = true" class="whitespace-nowrap rounded-lg bg-error-500 px-3 py-2 text-xs font-medium text-white transition hover:bg-error-600 sm:px-4 sm:py-2.5 sm:text-sm">Hapus kamar</button>
 												@endif
-												<div class="ms-auto flex gap-3">
-													<button type="button" @click="isRoomEditOpen = false" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 transition">Batal</button>
-													<button type="button" @click="isConfirmSaveRoomOpen = true" class="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600 transition">Simpan</button>
+												<div class="ms-auto flex items-center gap-2 sm:gap-3">
+													<button type="button" @click="isRoomEditOpen = false" class="whitespace-nowrap rounded-lg border border-gray-300 px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:px-4 sm:py-2.5 sm:text-sm dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">Batal</button>
+													<button type="button" @click="isConfirmSaveRoomOpen = true" class="whitespace-nowrap rounded-lg bg-brand-500 px-3 py-2 text-xs font-medium text-white shadow-theme-xs transition hover:bg-brand-600 sm:px-4 sm:py-2.5 sm:text-sm">Simpan</button>
 												</div>
 											</div>
 										</form>
@@ -467,15 +467,13 @@
 				</div>
 
 				<!-- Action Buttons: Hapus Lokasi selevel dengan Simpan Perubahan & Batal -->
-				<div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
-					<div>
-						<button type="button" @click="isDeleteLocationOpen = true" class="rounded-lg bg-error-500 px-4 py-2.5 text-sm font-medium text-white shadow-theme-xs hover:bg-error-600 transition">
-							Hapus lokasi
-						</button>
-					</div>
-					<div class="flex items-center gap-3">
-						<button type="button" @click="isEditLocationOpen = false" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 transition">Batal</button>
-						<button type="submit" class="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-600 shadow-theme-xs transition">Simpan perubahan</button>
+				<div class="flex items-center justify-between gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
+					<button type="button" @click="isDeleteLocationOpen = true" class="whitespace-nowrap rounded-lg bg-error-500 px-2.5 py-2 text-xs font-medium text-white shadow-theme-xs transition hover:bg-error-600 sm:px-4 sm:py-2.5 sm:text-sm">
+						Hapus lokasi
+					</button>
+					<div class="ms-auto flex items-center gap-2 sm:gap-3">
+						<button type="button" @click="isEditLocationOpen = false" class="whitespace-nowrap rounded-lg border border-gray-300 px-2.5 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:px-4 sm:py-2.5 sm:text-sm dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">Batal</button>
+						<button type="submit" class="whitespace-nowrap rounded-lg bg-brand-500 px-2.5 py-2 text-xs font-medium text-white shadow-theme-xs transition hover:bg-brand-600 sm:px-4 sm:py-2.5 sm:text-sm">Simpan perubahan</button>
 					</div>
 				</div>
 			</form>

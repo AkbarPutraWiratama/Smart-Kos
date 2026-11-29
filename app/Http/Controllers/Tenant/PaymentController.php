@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
+use App\Models\BankAccount;
 use App\Models\FinancialRecord;
 use App\Models\ManualPayment;
 use App\Services\MidtransService;
@@ -26,10 +27,17 @@ class PaymentController extends Controller
             ->with(['room.location', 'room.midtransVaAccount'])
             ->first();
 
-        $destinationBanks = array_values(array_filter(
-            config('payment.manual_banks', []),
-            fn ($bank) => ! empty($bank['account_number'])
-        ));
+        $destinationBanks = BankAccount::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (BankAccount $bank) => [
+                'bank'           => $bank->bank_name,
+                'account_number' => $bank->account_number,
+                'account_name'   => $bank->account_name,
+            ])
+            ->values()
+            ->all();
 
         $vaPayments = collect();
         $manualPayments = collect();

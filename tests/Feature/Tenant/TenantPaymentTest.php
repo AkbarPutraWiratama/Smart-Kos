@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Tenant;
 
+use App\Models\BankAccount;
 use App\Models\Location;
 use App\Models\ManualPayment;
 use App\Models\Room;
@@ -100,12 +101,11 @@ class TenantPaymentTest extends TestCase
 
     public function test_destination_banks_are_loaded_from_configuration(): void
     {
-        config()->set('payment.manual_banks', [
-            [
-                'bank' => 'Bank Jago Syariah',
-                'account_number' => '5001-9922-8811',
-                'account_name' => 'Ibu Kos Jago',
-            ],
+        BankAccount::create([
+            'bank_name' => 'Bank Jago Syariah',
+            'account_number' => '5001-9922-8811',
+            'account_name' => 'Ibu Kos Jago',
+            'is_active' => true,
         ]);
 
         $response = $this->actingAs($this->tenantUser)->get(route('penyewa.payments.index'));
@@ -118,12 +118,10 @@ class TenantPaymentTest extends TestCase
 
     public function test_multiple_modular_destination_banks_can_be_configured(): void
     {
-        config()->set('payment.manual_banks', [
-            ['bank' => 'Bank A', 'account_number' => '111', 'account_name' => 'Kos A'],
-            ['bank' => 'Bank B', 'account_number' => '222', 'account_name' => 'Kos B'],
-            ['bank' => 'Bank C', 'account_number' => '333', 'account_name' => 'Kos C'],
-            ['bank' => 'Bank D', 'account_number' => '444', 'account_name' => 'Kos D'],
-        ]);
+        BankAccount::create(['bank_name' => 'Bank A', 'account_number' => '111', 'account_name' => 'Kos A', 'is_active' => true]);
+        BankAccount::create(['bank_name' => 'Bank B', 'account_number' => '222', 'account_name' => 'Kos B', 'is_active' => true]);
+        BankAccount::create(['bank_name' => 'Bank C', 'account_number' => '333', 'account_name' => 'Kos C', 'is_active' => true]);
+        BankAccount::create(['bank_name' => 'Bank D', 'account_number' => '444', 'account_name' => 'Kos D', 'is_active' => true]);
 
         $response = $this->actingAs($this->tenantUser)->get(route('penyewa.payments.index'));
 

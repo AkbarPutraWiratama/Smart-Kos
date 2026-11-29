@@ -180,12 +180,12 @@ class SmartKosMenuHelper
                         'path' => '/admin/locations',
                     ],
                     [
-                        'icon' => 'user-profile',
-                        'name' => 'Pelanggan & Staff',
+                        'icon' => 'ui-elements',
+                        'name' => 'Pengaturan Kos',
                         'path' => '/admin/users',
                     ],
                     [
-                        'icon' => 'ui-elements',
+                        'icon' => 'user-profile',
                         'name' => 'Akun',
                         'path' => '/admin/account',
                     ],
