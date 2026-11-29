@@ -85,7 +85,7 @@ class DashboardController extends Controller
         })->count();
 
         // Query announcements targeted to 'all' or the selected location
-        $postsQuery = Post::with(['author', 'targets.location', 'targets.room'])
+        $postsQuery = Post::with(['author', 'targets.location', 'targets.room', 'images'])
             ->where('status', 'published');
 
         if ($selectedLocation) {

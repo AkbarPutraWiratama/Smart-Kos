@@ -266,16 +266,16 @@
     <div class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-4 dark:border-gray-800">
             <div>
-                <h3 class="text-base font-bold text-gray-800 dark:text-white/90">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white/90">
                     Pengumuman & Informasi Kos
                 </h3>
-                <p class="text-xs text-gray-400">
+                <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
                     Pemberitahuan terkini dari pengelola kos dan staf
                 </p>
             </div>
 
             <!-- Location Filter Tabs -->
-            <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-gray-100 p-1 dark:bg-gray-800 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-gray-100 p-1 dark:bg-gray-800 text-xs sm:text-sm">
                 <a
                     href="{{ route('penyewa.dashboard', ['location_filter' => 'relevant']) }}"
                     class="rounded-lg px-3 py-1.5 font-medium transition {{ $locationFilter === 'relevant' ? 'bg-white text-gray-900 shadow-theme-xs dark:bg-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}"
@@ -304,52 +304,81 @@
                     $isGeneral = $post->targets->contains('target_type', 'all');
                     $locationTarget = $post->targets->firstWhere('target_type', 'location');
                     $roomTarget = $post->targets->firstWhere('target_type', 'room');
+                    $imageUrls = $post->images->map(fn ($img) => asset('storage/' . $img->path))->values();
+                    if ($imageUrls->isEmpty() && $post->image_path) {
+                        $imageUrls = collect([asset('storage/' . $post->image_path)]);
+                    }
+                    $postPayload = [
+                        'id'           => $post->id,
+                        'title'        => $post->title,
+                        'content'      => $post->content,
+                        'published_at' => $post->published_at ?? $post->created_at,
+                        'author_name'  => $post->author?->name ?? 'Pengelola',
+                        'image_urls'   => $imageUrls,
+                    ];
                 @endphp
                 <div
-                    @click="selectedAnnouncement = {{ json_encode($post) }}; isAnnouncementModalOpen = true"
-                    class="group -mx-2 flex cursor-pointer flex-col gap-2 rounded-xl p-3 sm:p-4 transition hover:bg-gray-50 active:bg-gray-100 dark:hover:bg-white/[0.03] dark:active:bg-white/[0.05]"
+                    @click="selectedAnnouncement = {{ json_encode($postPayload) }}; isAnnouncementModalOpen = true"
+                    class="group -mx-2 flex cursor-pointer flex-col gap-2.5 rounded-xl p-3.5 sm:p-4 transition hover:bg-gray-50 active:bg-gray-100 dark:hover:bg-white/[0.03] dark:active:bg-white/[0.05]"
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="font-bold text-sm text-gray-800 group-hover:text-brand-500 dark:text-white/90 dark:group-hover:text-brand-400 transition">
+                            <h4 class="font-bold text-base text-gray-800 group-hover:text-brand-500 dark:text-white/90 dark:group-hover:text-brand-400 transition">
                                 {{ $post->title }}
                             </h4>
 
                             <!-- Target Badge -->
                             @if ($isGeneral)
-                                <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
+                                <span class="rounded-md bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
                                     Semua Lokasi
                                 </span>
                             @elseif ($locationTarget)
-                                <span class="rounded bg-purple-50 px-2 py-0.5 text-[10px] font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-400">
+                                <span class="rounded-md bg-purple-50 px-2.5 py-0.5 text-xs font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-400">
                                     Lokasi: {{ $locationTarget->location?->name ?? 'Kos' }}
                                 </span>
                             @elseif ($roomTarget)
-                                <span class="rounded bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+                                <span class="rounded-md bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
                                     Kamar: {{ $roomTarget->room?->room_number ?? '-' }}
                                 </span>
                             @endif
                         </div>
 
-                        <span class="shrink-0 text-xs text-gray-400">
+                        <span class="shrink-0 text-xs sm:text-sm text-gray-400">
                             {{ $post->published_at ? $post->published_at->format('d M Y') : $post->created_at->format('d M Y') }}
                         </span>
                     </div>
 
-                    <p class="line-clamp-2 text-xs text-gray-600 dark:text-gray-300">
+                    <p class="line-clamp-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                         {{ $post->content }}
                     </p>
 
-                    <div class="flex items-center justify-between text-[11px] text-gray-400 pt-1">
-                        <span>Oleh: <strong class="font-medium text-gray-600 dark:text-gray-300">{{ $post->author?->name ?? 'Pengelola' }}</strong></span>
-                        <span class="text-brand-500 font-medium group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition">
+                    @if ($imageUrls->isNotEmpty())
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                            @foreach ($imageUrls->take(4) as $url)
+                                <img
+                                    src="{{ $url }}"
+                                    alt="Foto {{ $post->title }}"
+                                    class="h-16 w-16 rounded-xl object-cover border border-gray-200 dark:border-gray-700 shadow-theme-xs"
+                                />
+                            @endforeach
+                            @if ($imageUrls->count() > 4)
+                                <span class="flex h-16 w-16 items-center justify-center rounded-xl bg-gray-100 text-sm font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                                    +{{ $imageUrls->count() - 4 }}
+                                </span>
+                            @endif
+                        </div>
+                    @endif
+
+                    <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-1">
+                        <span>Oleh: <strong class="font-semibold text-gray-700 dark:text-gray-300">{{ $post->author?->name ?? 'Pengelola' }}</strong></span>
+                        <span class="text-brand-500 font-semibold group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition">
                             Ketuk untuk baca selengkapnya &rarr;
                         </span>
                     </div>
                 </div>
             @empty
                 <div class="py-10 text-center">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                    <p class="text-base text-gray-500 dark:text-gray-400">
                         Belum ada pengumuman untuk filter ini.
                     </p>
                 </div>
@@ -385,19 +414,19 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
-            class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 dark:border dark:border-gray-800"
+            class="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 dark:border dark:border-gray-800"
             @click.away="isAnnouncementModalOpen = false"
         >
-            <div class="flex items-start justify-between gap-3 border-b border-gray-100 pb-3 dark:border-gray-800">
+            <div class="flex items-start justify-between gap-3 border-b border-gray-100 pb-3.5 dark:border-gray-800">
                 <div>
-                    <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                    <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                         Pengumuman Kos
                     </span>
-                    <h3 class="text-base font-bold text-gray-800 dark:text-white/90" x-text="selectedAnnouncement?.title"></h3>
+                    <h3 class="mt-0.5 text-lg sm:text-xl font-bold text-gray-800 dark:text-white/90" x-text="selectedAnnouncement?.title"></h3>
                 </div>
                 <button
                     @click="isAnnouncementModalOpen = false"
-                    class="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-300"
+                    class="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-300"
                 >
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -405,16 +434,36 @@
                 </button>
             </div>
 
-            <div class="my-4 max-h-[60vh] overflow-y-auto space-y-3">
-                <p class="text-xs text-gray-400" x-text="'Dipublikasikan pada: ' + (selectedAnnouncement?.published_at ? new Date(selectedAnnouncement.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-')"></p>
-                <div class="text-sm leading-relaxed text-gray-700 whitespace-pre-line dark:text-gray-200" x-text="selectedAnnouncement?.content"></div>
+            <div class="my-4 max-h-[65vh] overflow-y-auto space-y-4">
+                <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                    <span x-text="'Dipublikasikan: ' + (selectedAnnouncement?.published_at ? new Date(selectedAnnouncement.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-')"></span>
+                    <span>&bull;</span>
+                    <span x-text="'Oleh: ' + (selectedAnnouncement?.author_name || 'Pengelola')"></span>
+                </div>
+
+                <div class="text-base leading-relaxed text-gray-700 whitespace-pre-line dark:text-gray-200" x-text="selectedAnnouncement?.content"></div>
+
+                <template x-if="selectedAnnouncement?.image_urls && selectedAnnouncement.image_urls.length > 0">
+                    <div class="space-y-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                            Lampiran Foto
+                        </p>
+                        <div class="grid gap-3" :class="selectedAnnouncement.image_urls.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'">
+                            <template x-for="(imgUrl, idx) in selectedAnnouncement.image_urls" :key="idx">
+                                <a :href="imgUrl" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                                    <img :src="imgUrl" :alt="selectedAnnouncement.title" class="w-full max-h-80 object-contain mx-auto transition duration-200 group-hover:scale-[1.02]" />
+                                </a>
+                            </template>
+                        </div>
+                    </div>
+                </template>
             </div>
 
-            <div class="border-t border-gray-100 pt-3 dark:border-gray-800 flex justify-end">
+            <div class="border-t border-gray-100 pt-3.5 dark:border-gray-800 flex justify-end">
                 <button
                     @click="isAnnouncementModalOpen = false"
                     type="button"
-                    class="rounded-xl bg-gray-100 px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                    class="rounded-xl bg-gray-100 px-5 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                 >
                     Tutup
                 </button>

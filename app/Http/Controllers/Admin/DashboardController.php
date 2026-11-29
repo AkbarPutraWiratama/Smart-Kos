@@ -110,7 +110,7 @@ class DashboardController extends Controller
         $netIncomeMonth = (float) $totalIncomeMonth - (float) $totalExpenseMonth;
 
         // ── Announcements (all published posts) ───────────────────────────────
-        $announcements = Post::with(['author', 'targets.location', 'targets.room'])
+        $announcements = Post::with(['author', 'targets.location', 'targets.room', 'images'])
             ->where('status', 'published')
             ->orderByDesc('published_at')
             ->orderByDesc('created_at')

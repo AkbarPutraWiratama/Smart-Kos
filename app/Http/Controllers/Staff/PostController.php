@@ -115,9 +115,11 @@ class PostController extends Controller
             'target_type' => ['required', 'in:all,location,room'],
             'location_id' => ['nullable', 'required_if:target_type,location,room', 'exists:locations,id'],
             'room_id'     => ['nullable', 'required_if:target_type,room', 'exists:rooms,id'],
-            'expires_at'  => ['nullable', 'date'],
-            'images'      => ['nullable', 'array', 'max:10'],
-            'images.*'    => ['image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'expires_at'       => ['nullable', 'date'],
+            'images'           => ['nullable', 'array', 'max:10'],
+            'images.*'         => ['image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'remove_image_ids' => ['nullable', 'array'],
+            'remove_image_ids.*' => ['integer'],
         ]);
 
         $post->update([
@@ -125,6 +127,17 @@ class PostController extends Controller
             'content'    => $validated['content'],
             'expires_at' => $validated['expires_at'] ?? null,
         ]);
+
+        // Remove selected existing images if requested
+        if (! empty($validated['remove_image_ids'])) {
+            $imagesToRemove = $post->images()->whereIn('id', $validated['remove_image_ids'])->get();
+            foreach ($imagesToRemove as $img) {
+                if (Storage::disk('public')->exists($img->path)) {
+                    Storage::disk('public')->delete($img->path);
+                }
+                $img->delete();
+            }
+        }
 
         // Append new images if provided
         if ($request->hasFile('images')) {
@@ -162,6 +175,61 @@ class PostController extends Controller
 
         return redirect()->route('staff.dashboard')
             ->with('success', 'Pengumuman berhasil diperbarui.');
+    }
+
+    /**
+     * Immediately delete a single image belonging to a post.
+     */
+    public function destroyImage(Request $request, Post $post, PostImage $image)
+    {
+        if ($post->author_id !== Auth::id() && ! Auth::user()->isAdmin()) {
+            abort(403, 'Anda tidak memiliki hak untuk menghapus foto pengumuman ini.');
+        }
+
+        abort_unless($image->post_id === $post->id, 404);
+
+        if (Storage::disk('public')->exists($image->path)) {
+            Storage::disk('public')->delete($image->path);
+        }
+        $image->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json(['deleted' => true]);
+        }
+
+        return redirect()->back()->with('success', 'Foto pengumuman berhasil dihapus.');
+    }
+
+    /**
+     * Immediately bulk-delete selected images belonging to a post.
+     */
+    public function bulkDestroyImages(Request $request, Post $post)
+    {
+        if ($post->author_id !== Auth::id() && ! Auth::user()->isAdmin()) {
+            abort(403, 'Anda tidak memiliki hak untuk menghapus foto pengumuman ini.');
+        }
+
+        $validated = $request->validate([
+            'image_ids'   => ['required', 'array', 'min:1'],
+            'image_ids.*' => ['integer'],
+        ]);
+
+        $images = $post->images()->whereIn('id', $validated['image_ids'])->get();
+        $deletedIds = [];
+
+        foreach ($images as $image) {
+            if (Storage::disk('public')->exists($image->path)) {
+                Storage::disk('public')->delete($image->path);
+            }
+            $deletedIds[] = $image->id;
+            $image->delete();
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['deleted_ids' => $deletedIds]);
+        }
+
+        return redirect()->back()->with('success', count($deletedIds) . ' foto pengumuman berhasil dihapus.');
     }
 
     /**

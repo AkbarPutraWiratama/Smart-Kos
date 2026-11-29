@@ -24,7 +24,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-200">Pemasukan Bulan Ini</p>
-                    <p class="text-[11px] text-gray-400">{{ now()->translatedFormat('M Y') }}</p>
+                    <p class="text-xs text-gray-400">{{ now()->translatedFormat('F Y') }}</p>
                 </div>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-success-50 text-success-600 transition group-hover:scale-105 dark:bg-success-500/15 dark:text-success-400">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -32,16 +32,16 @@
                     </svg>
                 </span>
             </div>
-            <div class="mt-2.5 flex items-baseline justify-between">
+            <div class="mt-2 flex items-baseline justify-between">
                 <div>
-                    <h3 class="text-lg font-bold tracking-tight text-success-600 sm:text-xl dark:text-success-400">
+                    <h3 class="text-base font-bold tracking-tight text-success-600 sm:text-lg dark:text-success-400">
                         Rp {{ number_format((float) $totalIncomeMonth, 0, ',', '.') }}
                     </h3>
-                    <p class="text-[11px] text-gray-400">
-                        {{ (float) $totalIncomeMonth === 0.0 ? 'Belum ada pemasukan' : 'Total masuk tercatat' }}
+                    <p class="mt-0.5 text-xs text-gray-400">
+                        {{ (float) $totalIncomeMonth === 0.0 ? 'Belum ada pemasukan bulan ini' : 'Total pemasukan tercatat' }}
                     </p>
                 </div>
-                <span class="text-[11px] font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
+                <span class="text-xs font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
             </div>
         </a>
 
@@ -51,7 +51,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-200">Pengeluaran Bulan Ini</p>
-                    <p class="text-[11px] text-gray-400">{{ now()->translatedFormat('M Y') }}</p>
+                    <p class="text-xs text-gray-400">{{ now()->translatedFormat('F Y') }}</p>
                 </div>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-error-50 text-error-600 transition group-hover:scale-105 dark:bg-error-500/15 dark:text-error-400">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -59,16 +59,16 @@
                     </svg>
                 </span>
             </div>
-            <div class="mt-2.5 flex items-baseline justify-between">
+            <div class="mt-2 flex items-baseline justify-between">
                 <div>
-                    <h3 class="text-lg font-bold tracking-tight text-error-600 sm:text-xl dark:text-error-400">
+                    <h3 class="text-base font-bold tracking-tight text-error-600 sm:text-lg dark:text-error-400">
                         Rp {{ number_format((float) $totalExpenseMonth, 0, ',', '.') }}
                     </h3>
-                    <p class="text-[11px] text-gray-400">
-                        {{ (float) $totalExpenseMonth === 0.0 ? 'Belum ada pengeluaran' : 'Total keluar tercatat' }}
+                    <p class="mt-0.5 text-xs text-gray-400">
+                        {{ (float) $totalExpenseMonth === 0.0 ? 'Belum ada pengeluaran bulan ini' : 'Total pengeluaran tercatat' }}
                     </p>
                 </div>
-                <span class="text-[11px] font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
+                <span class="text-xs font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
             </div>
         </a>
 
@@ -79,7 +79,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-200">Pendapatan Bersih</p>
-                    <p class="text-[11px] text-gray-400">{{ now()->translatedFormat('M Y') }}</p>
+                    <p class="text-xs text-gray-400">{{ now()->translatedFormat('F Y') }}</p>
                 </div>
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600 transition group-hover:scale-105 dark:bg-brand-500/15 dark:text-brand-400">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,17 +87,17 @@
                     </svg>
                 </span>
             </div>
-            <div class="mt-2.5 flex items-baseline justify-between">
+            <div class="mt-2 flex items-baseline justify-between">
                 <div>
-                    <h3 class="text-lg font-bold tracking-tight sm:text-xl {{ $isNegativeNet ? 'text-error-600 dark:text-error-400' : ($netIncomeMonth > 0 ? 'text-brand-600 dark:text-brand-400' : 'text-gray-800 dark:text-white/90') }}">
+                    <h3 class="text-base font-bold tracking-tight sm:text-lg {{ $isNegativeNet ? 'text-error-600 dark:text-error-400' : ($netIncomeMonth > 0 ? 'text-brand-600 dark:text-brand-400' : 'text-gray-800 dark:text-white/90') }}">
                         @if ($isNegativeNet) &minus; @endif
                         Rp {{ number_format(abs($netIncomeMonth), 0, ',', '.') }}
                     </h3>
-                    <p class="text-[11px] text-gray-400">
-                        {{ $isNegativeNet ? 'Defisit bulan ini' : 'Pemasukan bersih bulan ini' }}
+                    <p class="mt-0.5 text-xs text-gray-400">
+                        {{ $isNegativeNet ? 'Defisit pada bulan ini' : 'Pemasukan bersih bulan ini' }}
                     </p>
                 </div>
-                <span class="text-[11px] font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
+                <span class="text-xs font-medium text-brand-500 opacity-0 transition group-hover:opacity-100 dark:text-brand-400">Detail &rarr;</span>
             </div>
         </a>
     </div>

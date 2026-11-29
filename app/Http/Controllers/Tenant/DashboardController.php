@@ -31,7 +31,7 @@ class DashboardController extends Controller
         $locationId = $activeAssignment?->room?->location_id;
         $roomId = $activeAssignment?->room_id;
 
-        $postsQuery = Post::with(['author', 'targets.location', 'targets.room'])
+        $postsQuery = Post::with(['author', 'targets.location', 'targets.room', 'images'])
             ->where('status', 'published');
 
         if ($locationFilter === 'all') {

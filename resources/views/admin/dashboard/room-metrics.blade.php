@@ -8,9 +8,9 @@
                 </svg>
             </span>
         </div>
-        <div class="mt-2.5">
-            <p class="text-lg font-bold tracking-tight text-gray-800 dark:text-white/90 sm:text-xl">{{ $totalRooms }}</p>
-            <p class="mt-0.5 text-[11px] text-gray-400">Unit aktif terdaftar</p>
+        <div class="mt-2">
+            <p class="text-base font-bold tracking-tight text-gray-800 dark:text-white/90 sm:text-lg">{{ $totalRooms }}</p>
+            <p class="mt-0.5 text-xs text-gray-400">Unit kamar aktif terdaftar</p>
         </div>
     </article>
 
@@ -23,9 +23,9 @@
                 </svg>
             </span>
         </div>
-        <div class="mt-2.5">
-            <p class="text-lg font-bold tracking-tight text-success-600 dark:text-success-400 sm:text-xl">{{ $occupiedRooms }}</p>
-            <p class="mt-0.5 text-[11px] text-gray-400">Dihuni penyewa aktif</p>
+        <div class="mt-2">
+            <p class="text-base font-bold tracking-tight text-success-600 dark:text-success-400 sm:text-lg">{{ $occupiedRooms }}</p>
+            <p class="mt-0.5 text-xs text-gray-400">Dihuni penyewa aktif</p>
         </div>
     </article>
 
@@ -40,9 +40,9 @@
                 </svg>
             </span>
         </div>
-        <div class="mt-2.5">
-            <p class="text-lg font-bold tracking-tight text-warning-600 dark:text-warning-400 sm:text-xl">{{ $emptyRooms }}</p>
-            <p class="mt-0.5 text-[11px] text-gray-400">Siap ditawarkan</p>
+        <div class="mt-2">
+            <p class="text-base font-bold tracking-tight text-warning-600 dark:text-warning-400 sm:text-lg">{{ $emptyRooms }}</p>
+            <p class="mt-0.5 text-xs text-gray-400">Kamar siap ditawarkan</p>
         </div>
     </article>
 
@@ -55,9 +55,9 @@
                 </svg>
             </span>
         </div>
-        <div class="mt-2.5">
-            <p class="text-lg font-bold tracking-tight sm:text-xl {{ $pendingVerificationsCount > 0 ? 'text-blue-light-600 dark:text-blue-light-400' : 'text-gray-800 dark:text-white/90' }}">{{ $pendingVerificationsCount }}</p>
-            <p class="mt-0.5 text-[11px] text-gray-400">Transfer manual · Buka &rarr;</p>
+        <div class="mt-2">
+            <p class="text-base font-bold tracking-tight sm:text-lg {{ $pendingVerificationsCount > 0 ? 'text-blue-light-600 dark:text-blue-light-400' : 'text-gray-800 dark:text-white/90' }}">{{ $pendingVerificationsCount }}</p>
+            <p class="mt-0.5 text-xs text-gray-400">Transfer manual menunggu verifikasi</p>
         </div>
     </a>
 </section>

@@ -64,67 +64,25 @@
     @endif
 
     <!-- 1. Header Greeting & Staff Profile Summary -->
-    <div class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+    <section class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 dark:border-gray-800 dark:bg-white/[0.03]">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-4">
-                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-xl font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
-                    {{ strtoupper(substr($user->name, 0, 2)) }}
-                </div>
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-xl font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">{{ strtoupper(substr($user->name, 0, 2)) }}</div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="text-lg font-bold text-gray-800 md:text-xl dark:text-white/90">
-                            Halo, {{ $user->name }}
-                        </h2>
-                        <span class="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">
-                            Staff Operasional
-                        </span>
-                        <span class="inline-flex items-center rounded-full bg-success-50 px-2.5 py-0.5 text-xs font-medium text-success-700 dark:bg-success-500/15 dark:text-success-400">
-                            Akun Aktif
-                        </span>
+                        <h2 class="text-lg font-bold text-gray-800 md:text-xl dark:text-white/90">Halo, {{ $user->name }}</h2>
+                        <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">Staff Operasional</span>
+                        <span class="rounded-full bg-success-50 px-2.5 py-0.5 text-xs font-medium text-success-700 dark:bg-success-500/15 dark:text-success-400">Akun Aktif</span>
                     </div>
-                    <p class="mt-1 text-xs text-gray-500 md:text-sm dark:text-gray-400">
-                        {{ '@' . $user->username }} &bull; {{ $user->email ?? 'Tanpa Email' }}
-                        @if ($user->phone)
-                            &bull; {{ $user->phone }}
-                        @endif
-                    </p>
+                    <p class="mt-1 text-xs text-gray-500 md:text-sm dark:text-gray-400">{{ '@' . $user->username }} &bull; {{ $user->email ?? 'Tanpa Email' }} @if ($user->phone)&bull; {{ $user->phone }}@endif</p>
                 </div>
             </div>
-
-            <!-- Quick Action Links -->
-            <div class="flex flex-wrap items-center gap-2 pt-2 sm:pt-0">
-                <a
-                    href="{{ route('staff.posts.index') }}"
-                    class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-xs font-semibold text-gray-700 shadow-theme-xs transition hover:bg-gray-50 active:scale-95 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
-                >
-                    <svg class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>Riwayat Pengumuman</span>
-                </a>
-
-                <a
-                    href="{{ route('staff.payments.index') }}"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-gray-700 shadow-theme-xs transition hover:bg-gray-50 active:scale-95 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
-                >
-                    <svg class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                    <span>Status Pembayaran</span>
-                </a>
-
-                <a
-                    href="{{ route('staff.complaints.index') }}"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-gray-700 shadow-theme-xs transition hover:bg-gray-50 active:scale-95 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
-                >
-                    <svg class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-                    </svg>
-                    <span>Tindakan Aduan</span>
-                </a>
-            </div>
+            <nav class="grid grid-cols-1 gap-2 xs:grid-cols-2 sm:flex sm:flex-wrap sm:items-center" aria-label="Tautan cepat dashboard">
+                <a href="{{ route('staff.payments.index') }}" class="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">Status Pembayaran</a>
+                <a href="{{ route('staff.complaints.index') }}" class="inline-flex items-center justify-center rounded-lg border border-brand-200 bg-brand-50/50 px-3 py-2 text-center text-xs font-semibold text-brand-700 shadow-theme-xs hover:bg-brand-100/60 dark:border-brand-800/40 dark:bg-brand-500/10 dark:text-brand-400 dark:hover:bg-brand-500/20">Tindakan Aduan</a>
+            </nav>
         </div>
-    </div>
+    </section>
 
     <!-- 2. Operational Key Metrics (No Financial Nominals) -->
     <div class="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
@@ -136,9 +94,9 @@
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 </span>
             </div>
-            <div class="mt-2.5">
-                <p class="text-lg font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-xl">{{ $totalOccupiedRooms }}</p>
-                <p class="mt-0.5 text-[11px] text-gray-400">Penyewa aktif tercatat</p>
+            <div class="mt-2">
+                <p class="text-base font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-lg">{{ $totalOccupiedRooms }}</p>
+                <p class="mt-0.5 text-xs text-gray-400">Penyewa aktif tercatat</p>
             </div>
         </article>
 
@@ -150,9 +108,9 @@
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </span>
             </div>
-            <div class="mt-2.5">
-                <p class="text-lg font-bold tracking-tight tabular-nums text-warning-600 dark:text-warning-400 sm:text-xl">{{ $urgentPaymentsCount }}</p>
-                <p class="mt-0.5 text-[11px] text-gray-400">JT ≤ 7 hari / hari ini</p>
+            <div class="mt-2">
+                <p class="text-base font-bold tracking-tight tabular-nums text-warning-600 dark:text-warning-400 sm:text-lg">{{ $urgentPaymentsCount }}</p>
+                <p class="mt-0.5 text-xs text-gray-400">Jatuh tempo maksimal 7 hari atau hari ini</p>
             </div>
         </article>
 
@@ -164,9 +122,9 @@
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                 </span>
             </div>
-            <div class="mt-2.5">
-                <p class="text-lg font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-xl">{{ $pendingVerificationCount }}</p>
-                <p class="mt-0.5 text-[11px] text-gray-400">Bukti transfer manual</p>
+            <div class="mt-2">
+                <p class="text-base font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-lg">{{ $pendingVerificationCount }}</p>
+                <p class="mt-0.5 text-xs text-gray-400">Menunggu verifikasi pembayaran manual</p>
             </div>
         </article>
 
@@ -178,9 +136,9 @@
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
                 </span>
             </div>
-            <div class="mt-2.5">
-                <p class="text-lg font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-xl">{{ $activeAnnouncementsCount }}</p>
-                <p class="mt-0.5 text-[11px] text-gray-400">Informasi terpublikasi</p>
+            <div class="mt-2">
+                <p class="text-base font-bold tracking-tight tabular-nums text-gray-800 dark:text-white/90 sm:text-lg">{{ $activeAnnouncementsCount }}</p>
+                <p class="mt-0.5 text-xs text-gray-400">Informasi terpublikasi</p>
             </div>
         </article>
     </div>
@@ -244,7 +202,7 @@
 
         {{-- Mobile Card View --}}
         <div class="divide-y divide-gray-100 sm:hidden dark:divide-white/[0.05]">
-            @forelse ($assignments as $assignment)
+            @forelse ($assignments->take(3) as $assignment)
                 @php
                     $room = $assignment->room;
                     $location = $room->location;
@@ -256,27 +214,27 @@
                     $hasPending = $assignment->hasPendingPayment();
                     $deadlineColor = $assignment->getDeadlineColor();
                 @endphp
-                <div class="p-4 space-y-1.5">
+                <div class="p-3.5 space-y-1.5">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
                             <p class="font-semibold text-gray-800 dark:text-white/90 text-sm">{{ $tenantUser->name ?? 'Penyewa' }}</p>
                             <p class="text-xs text-gray-400">{{ '@' . ($tenantUser->username ?? '-') }}</p>
                         </div>
                         @if ($isPaid)
-                            <span class="shrink-0 inline-flex items-center rounded-full bg-success-50 px-2 py-0.5 text-xs font-semibold text-success-700 dark:bg-success-500/15 dark:text-success-400">Lunas</span>
+                            <span class="shrink-0 inline-flex items-center rounded-full bg-success-50 px-2.5 py-0.5 text-xs font-semibold text-success-700 dark:bg-success-500/15 dark:text-success-400">Lunas</span>
                         @elseif ($hasPending)
-                            <span class="shrink-0 inline-flex items-center rounded-full bg-blue-light-50 px-2 py-0.5 text-xs font-semibold text-blue-light-700 dark:bg-blue-light-500/15 dark:text-blue-light-400">Verifikasi</span>
+                            <span class="shrink-0 inline-flex items-center rounded-full bg-blue-light-50 px-2.5 py-0.5 text-xs font-semibold text-blue-light-700 dark:bg-blue-light-500/15 dark:text-blue-light-400">Menunggu Verifikasi</span>
                         @elseif ($days <= 0)
-                            <span class="shrink-0 inline-flex items-center rounded-full bg-error-50 px-2 py-0.5 text-xs font-semibold text-error-700 dark:bg-error-500/15 dark:text-error-400">{{ $days === 0 ? 'Hari Ini' : 'Terlambat' }}</span>
+                            <span class="shrink-0 inline-flex items-center rounded-full bg-error-50 px-2.5 py-0.5 text-xs font-semibold text-error-700 dark:bg-error-500/15 dark:text-error-400">{{ $days === 0 ? 'Hari Ini' : 'Terlambat' }}</span>
                         @elseif ($days <= 7)
-                            <span class="shrink-0 inline-flex items-center rounded-full bg-warning-50 px-2 py-0.5 text-xs font-semibold text-warning-700 dark:bg-warning-500/15 dark:text-warning-400">H-{{ $days }}</span>
+                            <span class="shrink-0 inline-flex items-center rounded-full bg-warning-50 px-2.5 py-0.5 text-xs font-semibold text-warning-700 dark:bg-warning-500/15 dark:text-warning-400">{{ $days }} Hari Lagi</span>
                         @else
-                            <span class="shrink-0 inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $days }} Hari Lagi</span>
+                            <span class="shrink-0 inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $days }} Hari Lagi</span>
                         @endif
                     </div>
                     <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                         <span>Kamar {{ $room->room_number }} · {{ $location->name }}</span>
-                        <span>JT: {{ $dueDate->translatedFormat('d M Y') }}</span>
+                        <span>Jatuh tempo: {{ $dueDate->translatedFormat('d M Y') }}</span>
                     </div>
                 </div>
             @empty
@@ -291,15 +249,15 @@
             <table class="w-full text-start text-xs">
                 <thead class="bg-gray-50/75 border-b border-gray-100 text-gray-500 dark:bg-white/[0.02] dark:border-gray-800 dark:text-gray-400 uppercase tracking-wider text-[11px]">
                     <tr>
-                        <th class="py-3.5 px-4 text-start font-semibold">Penyewa</th>
-                        <th class="py-3.5 px-4 text-start font-semibold">Kamar & Lokasi</th>
-                        <th class="py-3.5 px-4 text-start font-semibold">Tenggat Jatuh Tempo</th>
-                        <th class="py-3.5 px-4 text-start font-semibold">Sisa Waktu</th>
-                        <th class="py-3.5 px-4 text-center font-semibold">Status Pembayaran</th>
+                        <th class="py-3 px-4 text-start font-semibold">Penyewa</th>
+                        <th class="py-3 px-4 text-start font-semibold">Kamar & Lokasi</th>
+                        <th class="py-3 px-4 text-start font-semibold">Tenggat Jatuh Tempo</th>
+                        <th class="py-3 px-4 text-start font-semibold">Sisa Waktu</th>
+                        <th class="py-3 px-4 text-center font-semibold">Status Pembayaran</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
-                    @forelse ($assignments as $assignment)
+                    @forelse ($assignments->take(3) as $assignment)
                         @php
                             $room = $assignment->room;
                             $location = $room->location;
@@ -313,7 +271,7 @@
                         @endphp
                         <tr class="hover:bg-gray-50/50 dark:hover:bg-white/[0.01] transition">
                             <!-- Tenant info -->
-                            <td class="py-3.5 px-4">
+                            <td class="py-3 px-4">
                                 <div class="flex items-center gap-3">
                                     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                                         {{ strtoupper(substr($tenantUser->name ?? 'P', 0, 2)) }}
@@ -322,7 +280,7 @@
                                         <div class="font-semibold text-gray-900 dark:text-white">
                                             {{ $tenantUser->name ?? 'Penyewa' }}
                                         </div>
-                                        <div class="text-[11px] text-gray-400">
+                                        <div class="text-xs text-gray-400">
                                             {{ '@' . ($tenantUser->username ?? '-') }}
                                             @if ($tenantUser?->phone)
                                                 &bull; {{ $tenantUser->phone }}
@@ -333,18 +291,18 @@
                             </td>
 
                             <!-- Room & Location -->
-                            <td class="py-3.5 px-4">
+                            <td class="py-3 px-4">
                                 <div class="font-medium text-gray-800 dark:text-white/90">
                                     Kamar {{ $room->room_number }}
-                                    <span class="text-gray-400 text-[11px]">(Lt. {{ $room->floor_name }})</span>
+                                    <span class="text-gray-400 text-xs">(Lantai {{ $room->floor_name }})</span>
                                 </div>
-                                <div class="text-[11px] text-gray-400">
+                                <div class="text-xs text-gray-400">
                                     {{ $location->name }}
                                 </div>
                             </td>
 
                             <!-- Due Date -->
-                            <td class="py-3.5 px-4 font-medium text-gray-800 dark:text-gray-200">
+                            <td class="py-3 px-4 font-medium text-gray-800 dark:text-gray-200">
                                 {{ $dueDate->translatedFormat('d M Y') }}
                             </td>
 
@@ -411,6 +369,17 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($assignments->count() > 3)
+            <div class="border-t border-gray-100 p-3 text-center dark:border-gray-800 bg-gray-50/50 dark:bg-white/[0.01]">
+                <a href="{{ route('staff.payments.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400">
+                    <span>Lihat {{ $assignments->count() - 3 }} penyewa lainnya di Status Pembayaran</span>
+                    <svg class="h-3.5 w-3.5 rtl:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        @endif
     </div>
 
     {{-- â”€â”€ 5. Announcements Section (Papan Pengumuman) â”€â”€ --}}

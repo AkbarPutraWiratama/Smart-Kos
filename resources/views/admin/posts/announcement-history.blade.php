@@ -87,8 +87,8 @@
                 <div class="p-4 opacity-80">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="font-bold text-gray-700 dark:text-gray-300 text-sm">{{ $post->title }}</p>
-                            <p class="mt-0.5 line-clamp-2 text-xs text-gray-400 dark:text-gray-500">{{ $post->content }}</p>
+                            <p class="font-bold text-gray-800 dark:text-white/90 text-base">{{ $post->title }}</p>
+                            <p class="mt-1 line-clamp-2 text-sm text-gray-500 dark:text-gray-400">{{ $post->content }}</p>
                         </div>
                         <form id="force-delete-form-{{ $post->id }}" action="{{ route('admin.posts.force-destroy', $post->id) }}" method="POST" class="hidden">
                             @csrf @method('DELETE')
@@ -117,8 +117,8 @@
 
         {{-- Desktop Table View --}}
         <div class="hidden sm:block overflow-x-auto">
-            <table class="w-full text-start text-xs">
-                <thead class="bg-gray-50/75 border-b border-gray-100 text-gray-500 dark:bg-white/[0.02] dark:border-gray-800 dark:text-gray-400 uppercase tracking-wider text-[11px]">
+            <table class="w-full text-start text-sm">
+                <thead class="bg-gray-50/75 border-b border-gray-100 text-gray-500 dark:bg-white/[0.02] dark:border-gray-800 dark:text-gray-400 uppercase tracking-wider text-xs">
                     <tr>
                         <th class="py-3.5 px-4 text-start font-semibold">Pengumuman</th>
                         <th class="py-3.5 px-4 text-start font-semibold">Dihapus Oleh</th>
@@ -144,8 +144,8 @@
                         @endphp
                         <tr class="hover:bg-gray-50/50 dark:hover:bg-white/[0.01] transition opacity-75">
                             <td class="py-3.5 px-4">
-                                <div class="font-bold text-gray-700 dark:text-gray-300">{{ $post->title }}</div>
-                                <div class="mt-1 line-clamp-2 text-xs text-gray-400 dark:text-gray-500">{{ $post->content }}</div>
+                                <div class="text-base font-bold text-gray-800 dark:text-white/90">{{ $post->title }}</div>
+                                <div class="mt-1 line-clamp-2 text-sm text-gray-500 dark:text-gray-400">{{ $post->content }}</div>
                             </td>
 
                             <td class="py-3.5 px-4 text-gray-500 dark:text-gray-400">

@@ -127,6 +127,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/riwayat-pengumuman', [AdminPostController::class, 'index'])->name('posts.index');
     Route::post('/posts', [AdminPostController::class, 'store'])->name('posts.store');
     Route::put('/posts/{post}', [AdminPostController::class, 'update'])->name('posts.update');
+    Route::delete('/posts/{post}/images/bulk-destroy', [AdminPostController::class, 'bulkDestroyImages'])->name('posts.images.bulk-destroy');
+    Route::delete('/posts/{post}/images/{image}', [AdminPostController::class, 'destroyImage'])->name('posts.images.destroy');
     Route::delete('/posts/{post}', [AdminPostController::class, 'destroy'])->name('posts.destroy');
     Route::delete('/posts-trash/{id}/force', [AdminPostController::class, 'forceDestroy'])->name('posts.force-destroy');
     Route::delete('/posts-trash/destroy-all', [AdminPostController::class, 'destroyAll'])->name('posts.destroy-all');
@@ -227,6 +229,8 @@ Route::middleware(['auth', 'role:staff'])->prefix('staff')->name('staff.')->grou
     Route::get('/posts/create', [StaffPostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [StaffPostController::class, 'store'])->name('posts.store');
     Route::put('/posts/{post}', [StaffPostController::class, 'update'])->name('posts.update');
+    Route::delete('/posts/{post}/images/bulk-destroy', [StaffPostController::class, 'bulkDestroyImages'])->name('posts.images.bulk-destroy');
+    Route::delete('/posts/{post}/images/{image}', [StaffPostController::class, 'destroyImage'])->name('posts.images.destroy');
     Route::delete('/posts/{post}', [StaffPostController::class, 'destroy'])->name('posts.destroy');
     Route::delete('/posts-trash/{id}/force', [StaffPostController::class, 'forceDestroy'])->name('posts.force-destroy');
     Route::delete('/posts-trash/destroy-all', [StaffPostController::class, 'destroyAll'])->name('posts.destroy-all');

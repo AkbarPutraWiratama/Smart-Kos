@@ -56,7 +56,7 @@
 
             {{-- Title --}}
             <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Judul Pengumuman <span class="text-error-500">*</span>
                 </label>
                 <input
@@ -65,27 +65,27 @@
                     required
                     maxlength="255"
                     placeholder="Contoh: Jadwal Pemeliharaan Toren Air"
-                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
                 />
             </div>
 
             {{-- Target Type --}}
             <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Target Penerima <span class="text-error-500">*</span>
                 </label>
                 <div class="mt-1.5 grid grid-cols-3 gap-2">
-                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-xs transition"
+                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-sm transition"
                            :class="targetType === 'all' ? 'border-brand-500 bg-brand-50 text-brand-700 font-semibold dark:bg-brand-500/15 dark:text-brand-400' : 'border-gray-200 hover:bg-gray-50 text-gray-600 dark:border-gray-800 dark:text-gray-400 dark:hover:bg-gray-800'">
                         <input type="radio" name="target_type" value="all" x-model="targetType" class="sr-only">
                         <span>Semua Lokasi</span>
                     </label>
-                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-xs transition"
+                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-sm transition"
                            :class="targetType === 'location' ? 'border-brand-500 bg-brand-50 text-brand-700 font-semibold dark:bg-brand-500/15 dark:text-brand-400' : 'border-gray-200 hover:bg-gray-50 text-gray-600 dark:border-gray-800 dark:text-gray-400 dark:hover:bg-gray-800'">
                         <input type="radio" name="target_type" value="location" x-model="targetType" class="sr-only">
                         <span>Satu Lokasi</span>
                     </label>
-                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-xs transition"
+                    <label class="flex cursor-pointer items-center justify-center rounded-xl border p-2.5 text-sm transition"
                            :class="targetType === 'room' ? 'border-brand-500 bg-brand-50 text-brand-700 font-semibold dark:bg-brand-500/15 dark:text-brand-400' : 'border-gray-200 hover:bg-gray-50 text-gray-600 dark:border-gray-800 dark:text-gray-400 dark:hover:bg-gray-800'">
                         <input type="radio" name="target_type" value="room" x-model="targetType" class="sr-only">
                         <span>Kamar Tertentu</span>
@@ -95,14 +95,14 @@
 
             {{-- Location Select --}}
             <div x-show="targetType === 'location' || targetType === 'room'" x-cloak>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Pilih Lokasi Kos <span class="text-error-500">*</span>
                 </label>
                 <select
                     name="location_id"
                     x-model="selectedLocationId"
                     :required="targetType === 'location' || targetType === 'room'"
-                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
                 >
                     <option value="">-- Pilih Lokasi Kos --</option>
                     @foreach ($locations as $loc)
@@ -113,13 +113,13 @@
 
             {{-- Room Select --}}
             <div x-show="targetType === 'room'" x-cloak>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Pilih Kamar <span class="text-error-500">*</span>
                 </label>
                 <select
                     name="room_id"
                     :required="targetType === 'room'"
-                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
                 >
                     <option value="">-- Pilih Kamar --</option>
                     <template x-for="r in filteredRooms" :key="r.id">
@@ -133,7 +133,7 @@
 
             {{-- Content --}}
             <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Isi Pengumuman <span class="text-error-500">*</span>
                 </label>
                 <textarea
@@ -141,13 +141,13 @@
                     rows="4"
                     required
                     placeholder="Tuliskan informasi penting pengumuman di sini..."
-                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                    class="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
                 ></textarea>
             </div>
 
             {{-- Expiry Date --}}
             <div x-data="{ hasExpiry: false }">
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Tanggal Kedaluwarsa
                 </label>
                 <div class="mt-1.5 flex items-center gap-3">
@@ -167,98 +167,29 @@
                         name="expires_at"
                         :min="new Date().toISOString().slice(0, 16)"
                         @click="$el.showPicker()"
-                        class="w-full cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+                        class="w-full cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
                     />
-                    <p class="mt-1 text-[11px] text-gray-400">
+                    <p class="mt-1 text-xs text-gray-400">
                         Pengumuman akan otomatis masuk riwayat setelah tanggal ini.
                     </p>
                 </div>
             </div>
 
             {{-- Multiple Image Upload --}}
-            <div
-                x-data="{
-                    files: [],
-                    previews: [],
-                    addFiles(e) {
-                        const newFiles = Array.from(e.target.files);
-                        newFiles.forEach(f => {
-                            this.files.push(f);
-                            const reader = new FileReader();
-                            reader.onload = ev => this.previews.push({ name: f.name, src: ev.target.result });
-                            reader.readAsDataURL(f);
-                        });
-                        e.target.value = '';
-                    },
-                    removeFile(index) {
-                        this.files.splice(index, 1);
-                        this.previews.splice(index, 1);
-                    }
-                }"
-            >
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    Lampiran Foto (Opsional, maks. 10)
-                </label>
-
-                {{-- Drop Zone --}}
-                <div
-                    class="mt-1.5 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-4 text-center cursor-pointer hover:border-brand-400 hover:bg-brand-50/30 dark:border-gray-700 dark:bg-white/[0.02] dark:hover:border-brand-500/50 transition"
-                    @click="$refs.fileInput.click()"
-                    @dragover.prevent
-                    @drop.prevent="addFiles({ target: { files: $event.dataTransfer.files } })"
-                >
-                    <svg class="h-7 w-7 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <p class="mt-1.5 text-xs font-medium text-gray-600 dark:text-gray-400">
-                        Klik atau seret foto ke sini
-                    </p>
-                    <p class="text-[11px] text-gray-400">JPG, PNG, WEBP — maks. 2MB per foto</p>
-                </div>
-
-                {{-- Hidden real input — multiple --}}
-                <input
-                    type="file"
-                    name="images[]"
-                    multiple
-                    accept="image/jpeg,image/png,image/jpg,image/webp"
-                    class="sr-only"
-                    x-ref="fileInput"
-                    @change="addFiles($event)"
-                />
-
-                {{-- Preview Grid --}}
-                <div x-show="previews.length > 0" class="mt-3 grid grid-cols-4 gap-2">
-                    <template x-for="(p, i) in previews" :key="i">
-                        <div class="relative group rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 aspect-square">
-                            <img :src="p.src" :alt="p.name" class="h-full w-full object-cover" />
-                            <button
-                                type="button"
-                                @click.stop="removeFile(i)"
-                                class="absolute inset-0 flex items-center justify-center bg-gray-900/50 opacity-0 group-hover:opacity-100 transition"
-                            >
-                                <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </div>
-                    </template>
-                </div>
-                <p x-show="previews.length > 0" class="mt-1 text-[11px] text-gray-400" x-text="previews.length + ' foto dipilih'"></p>
-            </div>
+            <x-smart-kos.post-photo-picker inputRef="fileInputCreateModal" />
 
             {{-- Actions --}}
             <div class="flex items-center justify-end gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
                 <button
                     type="button"
                     @click="isCreateModalOpen = false"
-                    class="rounded-xl border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 active:scale-95 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800"
+                    class="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 active:scale-95 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800"
                 >
                     Batal
                 </button>
                 <button
                     type="submit"
-                    class="rounded-xl bg-brand-500 px-4 py-2 text-xs font-semibold text-white shadow-theme-xs hover:bg-brand-600 active:scale-95 transition"
+                    class="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-theme-xs hover:bg-brand-600 active:scale-95 transition"
                 >
                     Publikasikan Pengumuman
                 </button>
