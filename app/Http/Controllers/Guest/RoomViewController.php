@@ -71,10 +71,7 @@ class RoomViewController extends Controller
                 });
 
             $roomsByFloor = $rooms->groupBy('floor_name');
-            $mapEmbedUrl  = $this->resolveMapEmbedUrl(
-                $selectedLocation->google_maps_url,
-                $selectedLocation->address
-            );
+            $mapEmbedUrl  = $selectedLocation->map_embed_url;
         }
 
         return view('guest.rooms', [
@@ -84,56 +81,5 @@ class RoomViewController extends Controller
             'roomsByFloor'     => $roomsByFloor,
             'mapEmbedUrl'      => $mapEmbedUrl,
         ]);
-    }
-
-    /**
-     * Convert any Google Maps URL (share link, place URL, coordinates) to an
-     * embeddable src URL for <iframe>.  Falls back to an address-query embed.
-     *
-     * Supported inputs:
-     *  - https://www.google.com/maps/embed?pb=…  → used as-is
-     *  - https://maps.google.com/?q=…             → q= extracted
-     *  - https://www.google.com/maps/place/…/@lat,lng → coords extracted
-     *  - https://goo.gl/maps/…                    → address fallback
-     *  - null / empty / other                     → address fallback
-     */
-    private function resolveMapEmbedUrl(?string $url, string $fallbackAddress): string
-    {
-        // Already an embed URL — use as-is.
-        if ($url && str_contains($url, 'maps/embed')) {
-            return $url;
-        }
-
-        // Any Google Maps share / place / directions URL — convert to embed.
-        if ($url && (str_contains($url, 'maps.google') || str_contains($url, 'google.com/maps') || str_contains($url, 'goo.gl'))) {
-            $parsed = parse_url($url);
-            parse_str($parsed['query'] ?? '', $qs);
-
-            // Prefer explicit q= param.
-            if (! empty($qs['q'])) {
-                $query = $qs['q'];
-            }
-            // Support query= param as used in search API
-            elseif (! empty($qs['query'])) {
-                $query = $qs['query'];
-            }
-            // Extract lat,lng from place URL /@lat,lng,zoom syntax.
-            elseif (preg_match('~/@(-?\d+\.\d+),(-?\d+\.\d+)~', $url, $m)) {
-                $query = $m[1] . ',' . $m[2];
-            }
-            // Extract place name from /place/Name/ URL segment.
-            elseif (preg_match('~/place/([^/@?]+)~', $url, $m)) {
-                $query = urldecode(str_replace('+', ' ', $m[1]));
-            }
-            // Last resort: use the address.
-            else {
-                $query = $fallbackAddress;
-            }
-
-            return 'https://maps.google.com/maps?q=' . urlencode($query) . '&output=embed&hl=id';
-        }
-
-        // Fallback: embed by address string.
-        return 'https://maps.google.com/maps?q=' . urlencode($fallbackAddress) . '&output=embed&hl=id';
     }
 }

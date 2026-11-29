@@ -359,6 +359,7 @@
                         {{-- Embed Google Maps Kotak (Square: 1:1) sejajar pojok bawah foto kos --}}
                         @php
                             $embedUrl = $mapEmbedUrl ?? $selectedLocation->map_embed_url;
+                            $mapLinkUrl = $selectedLocation->map_link_url;
                         @endphp
                         @if ($embedUrl)
                             <div class="mt-4 pt-2 flex flex-col items-start">
@@ -367,8 +368,8 @@
                                         <svg class="h-3.5 w-3.5 text-brand-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
                                         Peta Lokasi
                                     </span>
-                                    @if ($selectedLocation->google_maps_url)
-                                        <a href="{{ $selectedLocation->google_maps_url }}" target="_blank" rel="noopener noreferrer"
+                                    @if ($mapLinkUrl)
+                                        <a href="{{ $mapLinkUrl }}" target="_blank" rel="noopener noreferrer"
                                             class="inline-flex items-center gap-1 text-[11px] font-medium text-brand-500 hover:text-brand-600 dark:text-brand-400 transition">
                                             <span>Buka Maps</span>
                                             <svg class="w-3 h-3 rtl:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
@@ -387,9 +388,9 @@
                                     ></iframe>
                                 </div>
                             </div>
-                        @elseif ($selectedLocation->google_maps_url)
+                        @elseif ($mapLinkUrl)
                             <div class="mt-4 pt-2">
-                                <a href="{{ $selectedLocation->google_maps_url }}" target="_blank" rel="noopener noreferrer"
+                                <a href="{{ $mapLinkUrl }}" target="_blank" rel="noopener noreferrer"
                                     class="inline-flex items-center gap-2 text-sm font-medium text-brand-500 hover:text-brand-600 dark:text-brand-400">
                                     <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
                                     Buka di Google Maps

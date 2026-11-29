@@ -43,6 +43,11 @@ class LocationRequest extends FormRequest
                 $url = 'https://maps.google.com/?q=' . urlencode(preg_replace('/\s+/', '', $url));
             }
 
+            // 3. Resolve short share links (maps.app.goo.gl / goo.gl/maps) to full URL for accurate embed & coordinates
+            if ($url && ! app()->runningUnitTests()) {
+                $url = Location::resolveShortMapUrl($url);
+            }
+
             $this->merge(['google_maps_url' => $url ?: null]);
         }
     }

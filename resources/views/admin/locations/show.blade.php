@@ -85,9 +85,9 @@
 					<span><strong>{{ $location->floor_count }}</strong> Lantai</span>
 					<span>&bull;</span>
 					<span><strong>{{ $location->rooms->count() }}</strong> Total Kamar</span>
-					@if ($location->google_maps_url)
+					@if ($location->map_link_url)
 						<span>&bull;</span>
-						<a href="{{ $location->google_maps_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-500 hover:text-brand-600 dark:text-brand-400 font-medium">
+						<a href="{{ $location->map_link_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-500 hover:text-brand-600 dark:text-brand-400 font-medium">
 							<svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
 							Buka di Google Maps
 						</a>
@@ -416,7 +416,7 @@
 				</div>
 				<div>
 					<label for="modal_google_maps_url" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Link Google Maps / Salin HTML</label>
-					<input id="modal_google_maps_url" name="google_maps_url" type="text" placeholder="https://maps.google.com/... atau tempel Salin HTML" value="{{ old('google_maps_url', $location->google_maps_url) }}" oninput="const m = this.value.match(/src=[\'\']([^\'\']+)[\'\']/); if (m) this.value = m[1];" class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:text-white/90" />
+					<input id="modal_google_maps_url" name="google_maps_url" type="text" placeholder="https://maps.google.com/... atau tempel Salin HTML" value="{{ old('google_maps_url', $location->google_maps_url) }}" oninput="const m = this.value.match(/src=[\x22\x27]([^\x22\x27]+)[\x22\x27]/); if (m) this.value = m[1];" class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:text-white/90" />
 					<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Bisa tempel link Google Maps, koordinat, atau kode Salin HTML (&lt;iframe...&gt;). Jika kosong, peta otomatis memakai alamat di atas.</p>
 				</div>
 				<div>
