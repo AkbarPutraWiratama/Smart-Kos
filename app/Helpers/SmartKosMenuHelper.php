@@ -165,7 +165,7 @@ class SmartKosMenuHelper
                         'path' => '/admin/complaints',
                     ],
                     [
-                        'icon' => 'charts',
+                        'icon' => 'money',
                         'name' => 'Keuangan',
                         'path' => '/admin/finance',
                     ],

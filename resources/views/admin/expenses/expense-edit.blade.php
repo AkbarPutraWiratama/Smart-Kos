@@ -25,17 +25,11 @@
 
                 {{-- Category --}}
                 <div>
-                    <label for="category_id" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Kategori</label>
-                    <select id="category_id" name="category_id" required
-                        class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:text-white/90 dark:bg-gray-900">
-                        @foreach ($categories->groupBy('type') as $type => $cats)
-                            <optgroup label="{{ ucfirst($type) }}">
-                                @foreach ($cats as $cat)
-                                    <option value="{{ $cat->id }}" @selected(old('category_id', $expense->category_id) == $cat->id)>{{ $cat->name }}</option>
-                                @endforeach
-                            </optgroup>
-                        @endforeach
-                    </select>
+                    <x-smart-kos.expense-category-select
+                        :categories="$categories"
+                        :selected="old('category_id', $expense->category_id)"
+                        inputId="category_id"
+                    />
                     @error('category_id')<p class="mt-1 text-sm text-error-500">{{ $message }}</p>@enderror
                 </div>
 
@@ -78,17 +72,13 @@
 
                 {{-- Receipt --}}
                 <div class="md:col-span-2">
-                    <label for="receipt" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Struk / Bukti <span class="text-gray-400">(opsional — kosongkan untuk mempertahankan struk lama)</span></label>
-                    @if ($expense->receipt_path)
-                        <div class="mb-2 flex items-center gap-2">
-                            <a href="{{ Storage::url($expense->receipt_path) }}" target="_blank"
-                                class="text-xs font-medium text-brand-500 hover:underline">
-                                Lihat struk saat ini →
-                            </a>
-                        </div>
-                    @endif
-                    <input id="receipt" name="receipt" type="file" accept=".jpg,.jpeg,.png,.pdf"
-                        class="block w-full text-sm text-gray-700 file:me-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100 dark:text-gray-400 dark:file:bg-brand-500/10 dark:file:text-brand-400">
+                    <x-smart-kos.expense-receipt-picker
+                        inputName="receipt"
+                        inputRef="editExpenseReceiptInput"
+                        :existingReceiptUrl="$expense->receipt_path ? Storage::url($expense->receipt_path) : null"
+                        :existingReceiptName="$expense->receipt_path ? basename($expense->receipt_path) : null"
+                        :existingIsPdf="$expense->receipt_path ? str_ends_with(strtolower($expense->receipt_path), '.pdf') : false"
+                    />
                     @error('receipt')<p class="mt-1 text-sm text-error-500">{{ $message }}</p>@enderror
                 </div>
             </div>

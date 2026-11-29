@@ -8,6 +8,7 @@ use App\Models\Expense;
 use App\Models\ExpenseCategory;
 use App\Models\FinancialRecord;
 use App\Models\Location;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,11 +21,11 @@ class ExpenseController extends Controller
      */
     public function index(Request $request): View
     {
-        $search     = trim((string) $request->query('search', ''));
+        $search = trim((string) $request->query('search', ''));
         $categoryId = $request->query('category_id');
         $locationId = $request->query('location_id');
-        $month      = $request->query('month', now()->format('Y-m'));
-        $timeScope  = $request->query('time_scope', 'month');
+        $month = $request->query('month', now()->format('Y-m'));
+        $timeScope = $request->query('time_scope', 'month');
 
         $query = Expense::with(['category', 'location', 'recordedBy'])
             ->orderByDesc('expense_date')
@@ -50,7 +51,7 @@ class ExpenseController extends Controller
         }
         // 'all' → no date filter
 
-        $expenses   = $query->paginate(15)->withQueryString();
+        $expenses = $query->paginate(15)->withQueryString();
         $totalAmount = (clone $query->getQuery())->sum('amount');
 
         // Re-execute scoped sum for display
@@ -73,15 +74,15 @@ class ExpenseController extends Controller
         $totalAmount = $sumQuery->sum('amount');
 
         return view('admin.expenses.expense-list', [
-            'expenses'    => $expenses,
+            'expenses' => $expenses,
             'totalAmount' => $totalAmount,
-            'categories'  => ExpenseCategory::orderBy('type')->orderBy('name')->get(),
-            'locations'   => Location::orderBy('name')->get(),
-            'search'      => $search,
-            'categoryId'  => $categoryId,
-            'locationId'  => $locationId,
-            'month'       => $month,
-            'timeScope'   => $timeScope,
+            'categories' => ExpenseCategory::orderBy('type')->orderBy('name')->get(),
+            'locations' => Location::orderBy('name')->get(),
+            'search' => $search,
+            'categoryId' => $categoryId,
+            'locationId' => $locationId,
+            'month' => $month,
+            'timeScope' => $timeScope,
         ]);
     }
 
@@ -92,7 +93,7 @@ class ExpenseController extends Controller
     {
         return view('admin.expenses.expense-create', [
             'categories' => ExpenseCategory::orderBy('type')->orderBy('name')->get(),
-            'locations'  => Location::where('status', 'active')->orderBy('name')->get(),
+            'locations' => Location::where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
@@ -109,13 +110,13 @@ class ExpenseController extends Controller
         }
 
         $expense = Expense::create([
-            'title'        => $data['title'],
-            'category_id'  => $data['category_id'],
-            'location_id'  => $data['location_id'] ?? null,
-            'recorded_by'  => $request->user()->id,
-            'amount'       => $data['amount'],
+            'title' => $data['title'],
+            'category_id' => $data['category_id'],
+            'location_id' => $data['location_id'] ?? null,
+            'recorded_by' => $request->user()->id,
+            'amount' => $data['amount'],
             'expense_date' => $data['expense_date'],
-            'description'  => $data['description'] ?? null,
+            'description' => $data['description'] ?? null,
             'receipt_path' => $receiptPath,
         ]);
 
@@ -123,7 +124,7 @@ class ExpenseController extends Controller
         $this->syncFinancialRecord($expense, $request->user()->id);
 
         return redirect()->route('admin.expenses.index')
-            ->with('success', "Pengeluaran \"{$expense->title}\" sebesar Rp " . number_format($expense->amount, 0, ',', '.') . ' berhasil dicatat.');
+            ->with('success', "Pengeluaran \"{$expense->title}\" sebesar Rp ".number_format($expense->amount, 0, ',', '.').' berhasil dicatat.');
     }
 
     /**
@@ -132,9 +133,9 @@ class ExpenseController extends Controller
     public function edit(Expense $expense): View
     {
         return view('admin.expenses.expense-edit', [
-            'expense'    => $expense,
+            'expense' => $expense,
             'categories' => ExpenseCategory::orderBy('type')->orderBy('name')->get(),
-            'locations'  => Location::where('status', 'active')->orderBy('name')->get(),
+            'locations' => Location::where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
@@ -150,16 +151,19 @@ class ExpenseController extends Controller
                 Storage::disk('public')->delete($expense->receipt_path);
             }
             $data['receipt_path'] = $request->file('receipt')->store('receipts', 'public');
+        } elseif ($request->boolean('remove_receipt') && $expense->receipt_path) {
+            Storage::disk('public')->delete($expense->receipt_path);
+            $data['receipt_path'] = null;
         }
 
         $expense->update([
-            'title'        => $data['title'],
-            'category_id'  => $data['category_id'],
-            'location_id'  => $data['location_id'] ?? null,
-            'amount'       => $data['amount'],
+            'title' => $data['title'],
+            'category_id' => $data['category_id'],
+            'location_id' => $data['location_id'] ?? null,
+            'amount' => $data['amount'],
             'expense_date' => $data['expense_date'],
-            'description'  => $data['description'] ?? null,
-            'receipt_path' => $data['receipt_path'] ?? $expense->receipt_path,
+            'description' => $data['description'] ?? null,
+            'receipt_path' => array_key_exists('receipt_path', $data) ? $data['receipt_path'] : $expense->receipt_path,
         ]);
 
         // Re-sync financial_records with updated values
@@ -192,6 +196,52 @@ class ExpenseController extends Controller
     }
 
     /**
+     * Store a new expense category inline (AJAX/JSON).
+     */
+    public function storeCategory(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'type' => ['required', 'in:operational,maintenance,other'],
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.max' => 'Nama kategori maksimal 100 karakter.',
+            'type.required' => 'Tipe kategori wajib dipilih.',
+            'type.in' => 'Tipe kategori tidak valid.',
+        ]);
+
+        $name = trim($validated['name']);
+        $existing = ExpenseCategory::whereRaw('LOWER(name) = ?', [mb_strtolower($name)])->first();
+
+        if ($existing) {
+            return response()->json([
+                'message' => 'Kategori sudah tersedia.',
+                'category' => [
+                    'id' => $existing->id,
+                    'name' => $existing->name,
+                    'type' => $existing->type,
+                ],
+                'created' => false,
+            ]);
+        }
+
+        $category = ExpenseCategory::create([
+            'name' => $name,
+            'type' => $validated['type'],
+        ]);
+
+        return response()->json([
+            'message' => 'Kategori baru berhasil ditambahkan.',
+            'category' => [
+                'id' => $category->id,
+                'name' => $category->name,
+                'type' => $category->type,
+            ],
+            'created' => true,
+        ], 201);
+    }
+
+    /**
      * Create or update the financial_records entry for this expense.
      */
     private function syncFinancialRecord(Expense $expense, int $recordedBy): void
@@ -201,14 +251,14 @@ class ExpenseController extends Controller
         FinancialRecord::updateOrCreate(
             [
                 'reference_type' => 'expense',
-                'reference_id'   => $expense->id,
+                'reference_id' => $expense->id,
             ],
             [
-                'location_id'      => $expense->location_id,
-                'recorded_by'      => $recordedBy,
-                'type'             => 'expense',
-                'description'      => $expense->title . ($category ? ' (' . $category->name . ')' : ''),
-                'amount'           => $expense->amount,
+                'location_id' => $expense->location_id,
+                'recorded_by' => $recordedBy,
+                'type' => 'expense',
+                'description' => $expense->title.($category ? ' ('.$category->name.')' : ''),
+                'amount' => $expense->amount,
                 'transaction_date' => $expense->expense_date->toDateString(),
             ]
         );

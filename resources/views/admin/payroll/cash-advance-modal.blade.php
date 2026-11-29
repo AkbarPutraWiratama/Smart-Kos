@@ -14,9 +14,9 @@
         x-transition:enter-end="opacity-100 scale-100"
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 scale-100"
-        x-transition:leave-end="opacity-0 scale-95">>
+        x-transition:leave-end="opacity-0 scale-95">
         <div class="flex items-center justify-between border-b border-gray-100 pb-3 dark:border-gray-800">
-            <h3 class="text-base font-semibold text-gray-800 dark:text-white/90">Catat Kasbon Staf Baru</h3>
+            <h3 class="text-base font-semibold text-gray-800 dark:text-white/90">Catat Kasbon Staf</h3>
             <button type="button" @click="showAdvanceModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
