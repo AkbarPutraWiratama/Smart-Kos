@@ -23,7 +23,7 @@ class ComplaintActionRequest extends FormRequest
     {
         $rules = [
             'action_description' => ['required', 'string'],
-            'status'             => ['required', 'string', 'in:belum,dalam_perbaikan,selesai'],
+            'status'             => ['required', 'string', 'in:open,in_progress,resolved'],
             'image'              => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
             'cost'               => ['nullable', 'numeric', 'min:0'],
         ];
@@ -51,7 +51,7 @@ class ComplaintActionRequest extends FormRequest
             'image.max'                   => 'Ukuran gambar maksimal 4 MB.',
             'cost.numeric'                => 'Biaya perbaikan harus berupa angka.',
             'cost.min'                    => 'Biaya perbaikan tidak boleh negatif.',
-            'confirm_selesai.required_if' => 'Anda harus memberikan konfirmasi untuk menandai aduan telah selesai.',
+            'confirm_selesai.required'    => 'Anda harus memberikan konfirmasi untuk menandai aduan telah selesai.',
             'confirm_selesai.accepted'    => 'Konfirmasi penyelesaian aduan harus disetujui.',
         ];
     }
